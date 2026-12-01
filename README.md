@@ -11,16 +11,16 @@
 
 ---
 
-## Live Demo
+## Try It Locally
 
-**Backend API**: `https://your-app.railway.app`
+There is no hosted demo right now. Run the backend on your machine (see [Local Development](#local-development)), then:
 
 ```bash
 # Quick test - get all jobs
-curl https://your-app.railway.app/jobs | jq
+curl http://localhost:4000/jobs | jq
 
 # Health check
-curl https://your-app.railway.app/health
+curl http://localhost:4000/health
 ```
 
 ---
@@ -45,12 +45,12 @@ Job Aggregator solves a real developer problem: **too many job boards, not enoug
 
 ## API Reference
 
-All endpoints return JSON. Base URL: `https://your-app.railway.app`
+All endpoints return JSON. Base URL: `http://localhost:4000` when running locally, or your own Railway URL after [deploying](#deploy-to-railway-backend-only)
 
 ### Health Check
 
 ```bash
-curl https://your-app.railway.app/health
+curl http://localhost:4000/health
 ```
 
 **Response:**
@@ -70,13 +70,13 @@ curl https://your-app.railway.app/health
 
 ```bash
 # Get all jobs (default: 50)
-curl https://your-app.railway.app/jobs
+curl http://localhost:4000/jobs
 
 # With filters
-curl "https://your-app.railway.app/jobs?source=arbeitnow&remote=true&limit=10"
+curl "http://localhost:4000/jobs?source=arbeitnow&remote=true&limit=10"
 
 # Search
-curl "https://your-app.railway.app/jobs?search=react"
+curl "http://localhost:4000/jobs?search=react"
 ```
 
 **Query Parameters:**
@@ -117,7 +117,7 @@ curl "https://your-app.railway.app/jobs?search=react"
 #### Get Single Job
 
 ```bash
-curl https://your-app.railway.app/jobs/arbeitnow_12345
+curl http://localhost:4000/jobs/arbeitnow_12345
 ```
 
 ---
@@ -127,7 +127,7 @@ curl https://your-app.railway.app/jobs/arbeitnow_12345
 #### List Source Status
 
 ```bash
-curl https://your-app.railway.app/sources
+curl http://localhost:4000/sources
 ```
 
 **Response:**
@@ -156,10 +156,10 @@ curl https://your-app.railway.app/sources
 
 ```bash
 # Refresh specific source
-curl -X POST https://your-app.railway.app/sources/arbeitnow/refresh
+curl -X POST http://localhost:4000/sources/arbeitnow/refresh
 
 # Refresh ALL sources
-curl -X POST https://your-app.railway.app/sources/all/refresh
+curl -X POST http://localhost:4000/sources/all/refresh
 ```
 
 **Response:**
@@ -177,7 +177,7 @@ curl -X POST https://your-app.railway.app/sources/all/refresh
 #### Create Profile
 
 ```bash
-curl -X POST https://your-app.railway.app/profile \
+curl -X POST http://localhost:4000/profile \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Jane Developer",
@@ -207,7 +207,7 @@ curl -X POST https://your-app.railway.app/profile \
 #### Get Matched Jobs
 
 ```bash
-curl "https://your-app.railway.app/profile/550e8400-e29b-41d4/matches?limit=10"
+curl "http://localhost:4000/profile/550e8400-e29b-41d4/matches?limit=10"
 ```
 
 **Response:**
@@ -233,7 +233,7 @@ curl "https://your-app.railway.app/profile/550e8400-e29b-41d4/matches?limit=10"
 #### Generate AI Cover Letter
 
 ```bash
-curl -X POST https://your-app.railway.app/jobs/arbeitnow_12345/cover-letter \
+curl -X POST http://localhost:4000/jobs/arbeitnow_12345/cover-letter \
   -H "Content-Type: application/json" \
   -d '{
     "profileId": "550e8400-e29b-41d4",
@@ -259,7 +259,7 @@ curl -X POST https://your-app.railway.app/jobs/arbeitnow_12345/cover-letter \
 #### Create Application
 
 ```bash
-curl -X POST https://your-app.railway.app/applications \
+curl -X POST http://localhost:4000/applications \
   -H "Content-Type: application/json" \
   -d '{
     "jobId": "arbeitnow_12345",
@@ -273,16 +273,16 @@ curl -X POST https://your-app.railway.app/applications \
 
 ```bash
 # All applications
-curl https://your-app.railway.app/applications
+curl http://localhost:4000/applications
 
 # Filter by status
-curl "https://your-app.railway.app/applications?status=interviewing"
+curl "http://localhost:4000/applications?status=interviewing"
 ```
 
 #### Update Application
 
 ```bash
-curl -X PUT https://your-app.railway.app/applications/app_123 \
+curl -X PUT http://localhost:4000/applications/app_123 \
   -H "Content-Type: application/json" \
   -d '{
     "status": "interviewing",
@@ -634,7 +634,7 @@ Manage cron jobs with `openclaw cron list`, `openclaw cron run <id> --force`, et
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
 
 ---
 
